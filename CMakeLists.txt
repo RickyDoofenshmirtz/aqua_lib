@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.1.0)
-project(MATRICES LANGUAGES CXX)
+project(LIB_AQUA LANGUAGES CXX)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -17,12 +17,5 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
     message(STATUS "C++ Release flags: ${CMAKE_CXX_FLAGS_RELEASE}")
 endif()
 
-file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
-
-add_library(lib_aqua ${SRC_FILES})
-target_include_directories(lib_aqua PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-
-if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-    target_link_libraries(lib_aqua PRIVATE stdc++exp)
-    message(STATUS "using g++, linking stdc++exp")
-endif()
+add_library(lib_aqua INTERFACE)
+target_include_directories(lib_aqua INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/headers)
