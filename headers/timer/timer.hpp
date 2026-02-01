@@ -10,11 +10,16 @@ class timer
 public:
     using clock = std::chrono::high_resolution_clock;
 
+    explicit timer() noexcept
+        : m_begin(clock::now())
+    {
+    }
+
     [[nodiscard]] static auto construct() noexcept -> timer { return timer{}; }
 
     [[nodiscard]] auto clone() const noexcept -> timer { return { *this }; }
 
-    void reset() { m_begin = clock::now(); }
+    void reset() noexcept { m_begin = clock::now(); }
 
     [[nodiscard]]
     auto elapsed_sec() const noexcept -> double
@@ -40,20 +45,6 @@ public:
     {
         std::println("{}: {:.6f} ms", label, elapsed_ms());
     }
-
-private:
-    timer() noexcept
-        : m_begin(clock::now())
-    {
-    }
-
-    timer(const timer& src) noexcept                    = default;
-    auto operator=(const timer& src) noexcept -> timer& = default;
-
-public:
-    timer(timer&& src) noexcept                    = default;
-    auto operator=(timer&& src) noexcept -> timer& = default;
-    ~timer() noexcept                              = default;
 
 private:
     std::chrono::time_point<clock> m_begin;
