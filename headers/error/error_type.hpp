@@ -61,7 +61,8 @@ namespace status {
         auto stack_trace() const noexcept -> std::string
         {
             std::string trace;
-            for (const auto& str : m_trace | std::ranges::views::reverse) {
+            for (const auto& str : m_trace | std::ranges::views::reverse) //
+            {
                 trace += " \n- ";
                 trace += str;
             }
