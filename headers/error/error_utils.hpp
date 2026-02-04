@@ -11,7 +11,7 @@ namespace status {
     inline auto ok(std::expected<T, E> result) noexcept -> std::optional<T>
     {
         if (!result) { return {}; }
-        return *std::move(result);
+        return std::move(*result);
     }
 
     template <typename T, typename E>
@@ -32,11 +32,9 @@ namespace status {
     {
         auto check = [&](const auto& res) noexcept -> void
         {
-            if (!res)
-            {
-                std::println("Error: {}", res.error().message());
-                std::println("Stack trace: {}\n", res.error().stack_trace());
-            }
+            if (res) { return; }
+            std::println("Error: {}", res.error().message());
+            std::println("Stack trace: {}\n", res.error().stack_trace());
         };
         (check(results), ...);
     }
@@ -47,12 +45,10 @@ namespace status {
         bool found_error{};
         auto check = [&](const auto& res) noexcept -> void
         {
-            if (!res)
-            {
-                std::println("Error: {}", res.error().message());
-                std::println("Stack trace: {}\n", res.error().stack_trace());
-                found_error = true;
-            }
+            if (res) { return; }
+            std::println("Error: {}", res.error().message());
+            std::println("Stack trace: {}\n", res.error().stack_trace());
+            found_error = true;
         };
         (check(results), ...);
         return found_error;

@@ -10,11 +10,11 @@
 
 namespace status {
     template <typename EC>
-    class error
+    class error_type
     {
     public:
         using error_code = EC;
-        using self_type  = error<EC>;
+        using self_type  = error_type<EC>;
 
         [[nodiscard]]
         static auto construct(
@@ -61,8 +61,7 @@ namespace status {
         auto stack_trace() const noexcept -> std::string
         {
             std::string trace;
-            for (const auto& str : m_trace | std::ranges::views::reverse)
-            {
+            for (const auto& str : m_trace | std::ranges::views::reverse) {
                 trace += " \n- ";
                 trace += str;
             }
@@ -70,7 +69,7 @@ namespace status {
         }
 
     private:
-        explicit error(error_code ec, std::string message, std::string_view loc) noexcept
+        explicit error_type(error_code ec, std::string message, std::string_view loc) noexcept
             : m_ec(std::move(ec)), m_message(std::move(message))
         {
             m_trace.emplace_back(loc);
