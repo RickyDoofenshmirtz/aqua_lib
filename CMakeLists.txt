@@ -17,5 +17,5 @@ elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
     message(STATUS "C++ Release flags: ${CMAKE_CXX_FLAGS_RELEASE}")
 endif()
 
-add_library(lib_aqua INTERFACE)
-target_include_directories(lib_aqua INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/headers)
+add_subdirectory(headers)
+target_include_directories(lib_aqua PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

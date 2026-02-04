@@ -6,6 +6,7 @@
 #include <expected>
 
 namespace status {
+    using ec    = error_code;
     using error = error_type<error_code>;
 
     template <typename T>

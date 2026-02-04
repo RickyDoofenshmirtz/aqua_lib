@@ -12,35 +12,23 @@
 template <typename T>
 inline auto generator() -> T
 {
-    static std::mt19937 rne(static_cast<std::mt19937::result_type>(
-        std::chrono::steady_clock::now().time_since_epoch().count()));
+    static std::mt19937 rne(
+        static_cast<std::mt19937::result_type>(
+            std::chrono::steady_clock::now().time_since_epoch().count()));
 
-    if constexpr (std::is_same_v<T, __bf16>)
-    {
+    if constexpr (std::is_same_v<T, __bf16>) {
         static std::uniform_real_distribution<float> dist(-10.0F, 10.0F);
         return _mm_cvtness_sbh(dist(rne));
-    }
-
-    if constexpr (std::is_floating_point_v<T>)
-    {
+    } else if constexpr (std::is_floating_point_v<T>) {
         static std::uniform_real_distribution<float> dist(-10.0F, 10.0F);
         return dist(rne);
-    }
-
-    if constexpr (std::is_same_v<T, std::int8_t>)
-    {
+    } else if constexpr (std::is_same_v<T, std::int8_t>) {
         static std::uniform_int_distribution<int> dist(-128, 127);
         return dist(rne);
-    }
-
-    if constexpr (std::is_integral_v<T> && std::is_signed_v<T>)
-    {
+    } else if constexpr (std::is_integral_v<T> && std::is_signed_v<T>) {
         static std::uniform_int_distribution<T> dist(-1000, 1000);
         return dist(rne);
-    }
-
-    if constexpr (std::is_integral_v<T> && std::is_unsigned_v<T>)
-    {
+    } else if constexpr (std::is_integral_v<T> && std::is_unsigned_v<T>) {
         static std::uniform_int_distribution<T> dist(0, 1000);
         return dist(rne);
     }
@@ -71,7 +59,9 @@ inline auto generator_with_seed(
     const param_value_t<T> high) -> T
 {
     static std::mt19937 rne(seed);
-    if constexpr (std::is_same_v<T, __bf16> || std::is_floating_point_v<T>)
+    if constexpr (
+        std::is_same_v<T, __bf16> || //
+        std::is_floating_point_v<T>)
     {
         static std::uniform_real_distribution<float> dist(low, high);
         if constexpr (std::is_same_v<T, __bf16>) { return _mm_cvtness_sbh(dist(rne)); }
