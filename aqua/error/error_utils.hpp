@@ -1,11 +1,20 @@
 #pragma once
 
+#include <exception>
 #include <expected>
 #include <optional>
 #include <print>
+#include <string_view>
 #include <utility>
 
 namespace status {
+
+    [[noreturn]]
+    inline void terminate(std::string_view message = "") noexcept
+    {
+        if (!message.empty()) { std::println("{}", message); }
+        std::terminate();
+    }
 
     template <typename T, typename E>
     inline auto ok(std::expected<T, E> result) noexcept -> std::optional<T>
@@ -25,6 +34,12 @@ namespace status {
     inline auto has_error(const std::expected<Ts, E>&... results) noexcept -> bool
     {
         return ((!results) || ...);
+    }
+
+    template <typename E>
+    auto propagate(E&& err) noexcept -> std::unexpected<E>
+    {
+        return std::unexpected<E>(std::forward<E>(err));
     }
 
     template <typename... Ts, typename E>

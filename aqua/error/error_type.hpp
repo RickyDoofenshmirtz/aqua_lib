@@ -36,7 +36,7 @@ namespace status {
         }
 
         [[nodiscard]]
-        auto transform_message(const std::string_view message) -> self_type&
+        auto transform_message(const std::string_view message) noexcept -> self_type&
         {
             if (!m_message.empty()) { m_message += " -> "; }
             m_message += message;
@@ -46,7 +46,7 @@ namespace status {
         [[nodiscard]]
         auto transform_and_propagate(
             const std::string_view message,
-            std::source_location loc = std::source_location::current())
+            std::source_location loc = std::source_location::current()) noexcept
             -> std::unexpected<self_type>
         {
             m_trace.emplace_back(loc.function_name());
